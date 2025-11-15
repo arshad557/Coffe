@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cozy Coffee - Contact</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Cozy Coffee</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li class="active"><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1>Contact Us</h1>
+  <form id="contact-form" aria-label="Contact form">
+    <input type="text" id="name" placeholder="Your Name" required aria-required="true" />
+    <input type="email" id="email" placeholder="Your Email" required aria-required="true" />
+    <textarea id="message" rows="5" placeholder="Your Message" required aria-required="true"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</main>
+
+<footer>
+  <p>&copy; 2024 Cozy Coffee. All rights reserved.</p>
+</footer>
+
+<script>
+  // Basic contact form validation and alert on submit
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = form.querySelector('#name').value.trim();
+    const email = form.querySelector('#email').value.trim();
+    const message = form.querySelector('#message').value.trim();
+
+    if (!name || !email || !message) {
+      alert('Please fill in all fields.');
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      alert('Please enter a valid email.');
+      return;
+    }
+
+    alert(`Thank you, ${name}! Your message has been sent.`);
+    form.reset();
+  });
+
+  function validateEmail(email) {
+    // Simple email regex validation
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email.toLowerCase());
+  }
+</script>
+
+</body>
+</html>
